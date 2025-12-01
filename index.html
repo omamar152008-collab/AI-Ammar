@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI AMAR Assistant - مساعدك الذكي الشخصي</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+    <!-- خلفية متحركة -->
+    <div class="animated-background"></div>
+    
+    <!-- الواجهة الرئيسية -->
+    <div class="container">
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <h2>AI AMAR</h2>
+                </div>
+                <button class="close-sidebar" id="closeSidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <button class="new-chat-btn" id="newChatBtn">
+                <i class="fas fa-plus"></i>
+                <span>محادثة جديدة</span>
+            </button>
+
+            <div class="chat-history" id="chatHistory">
+                <!-- هنا تظهر المحادثات المحفوظة -->
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">زائر</span>
+                        <button class="login-btn" id="loginBtn">تسجيل الدخول</button>
+                    </div>
+                </div>
+                <div class="developer-info">
+                    <p>طوره بحب ❤️</p>
+                    <p><strong>عمار مصطفى نوفل</strong></p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- المنطقة الرئيسية للمحادثة -->
+        <main class="chat-area">
+            <!-- الشريط العلوي -->
+            <header class="chat-header">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-title">
+                    <h1>AI AMAR Assistant</h1>
+                    <span class="subtitle">مساعدك الذكي الشخصي - مطور بواسطة عمار مصطفى نوفل</span>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" id="clearChatBtn" title="مسح المحادثة">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button class="header-btn" id="settingsBtn" title="الإعدادات">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- منطقة الرسائل -->
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-screen">
+                    <div class="welcome-content">
+                        <div class="welcome-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h2>مرحباً! أنا AI AMAR 👋</h2>
+                        <p>مساعدك الذكي الشخصي، هنا عشان أساعدك في أي حاجة تحتاجها!</p>
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <i class="fas fa-comments"></i>
+                                <h3>محادثات ذكية</h3>
+                                <p>اسألني أي حاجة وهرد عليك بشكل تفصيلي ومفيد</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-image"></i>
+                                <h3>تحليل الصور</h3>
+                                <p>ارفع أي صورة وهحللها وأفهم محتواها</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-file-alt"></i>
+                                <h3>قراءة الملفات</h3>
+                                <p>ارفع ملفات PDF أو نصوص وهساعدك تفهمها</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-code"></i>
+                                <h3>كتابة الأكواد</h3>
+                                <p>محتاج مساعدة في البرمجة؟ أنا هنا!</p>
+                            </div>
+                        </div>
+                        <div class="quick-prompts">
+                            <button class="prompt-btn" data-prompt="ساعدني في كتابة كود برمجي">
+                                <i class="fas fa-code"></i> ساعدني في البرمجة
+                            </button>
+                            <button class="prompt-btn" data-prompt="اشرح لي موضوع معين بطريقة بسيطة">
+                                <i class="fas fa-graduation-cap"></i> اشرح لي موضوع
+                            </button>
+                            <button class="prompt-btn" data-prompt="ساعدني في حل مشكلة">
+                                <i class="fas fa-lightbulb"></i> حل مشكلة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منطقة الإدخال -->
+            <div class="input-area">
+                <div class="attached-files" id="attachedFiles"></div>
+                <div class="input-container">
+                    <button class="input-btn" id="attachBtn" title="إرفاق ملف">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <input type="file" id="fileInput" multiple accept="image/*,.pdf,.txt,.doc,.docx" style="display: none;">
+                    
+                    <div class="textarea-wrapper">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="اكتب رسالتك هنا... (اضغط Enter للإرسال، Shift+Enter لسطر جديد)"
+                            rows="1"
+                        ></textarea>
+                    </div>
+                    
+                    <button class="send-btn" id="sendBtn" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-info">
+                    <span><i class="fas fa-shield-alt"></i> محادثاتك آمنة ومشفرة</span>
+                    <span><i class="fas fa-bolt"></i> مدعوم بتقنية DeepSeek AI</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تسجيل الدخول / إنشاء حساب</h3>
+                <button class="close-modal" id="closeLoginModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="emailInput" placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="passwordInput" placeholder="********">
+                </div>
+                <button class="modal-btn primary" id="loginSubmitBtn">دخول</button>
+                <button class="modal-btn secondary" id="registerBtn">إنشاء حساب جديد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإعدادات -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>الإعدادات</h3>
+                <button class="close-modal" id="closeSettingsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h4>عن المطور</h4>
+                    <div class="developer-card">
+                        <div class="dev-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="dev-info">
+                            <h5>عمار مصطفى نوفل</h5>
+                            <p>مطور ومبرمج AI AMAR Assistant</p>
+                            <a href="https://wa.me/201066052388" target="_blank" class="whatsapp-btn">
+                                <i class="fab fa-whatsapp"></i> تواصل معي على واتساب
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h4>إعدادات العرض</h4>
+                    <div class="setting-item">
+                        <label>الوضع الليلي</label>
+                        <label class="switch">
+                            <input type="checkbox" id="darkModeToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>حجم الخط</label>
+                        <select id="fontSizeSelect">
+                            <option value="small">صغير</option>
+                            <option value="medium" selected>متوسط</option>
+                            <option value="large">كبير</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h4>إعدادات المحادثة</h4>
+                    <div class="setting-item">
+                        <label>حفظ المحادثات تلقائياً</label>
+                        <label class="switch">
+                            <input type="checkbox" id="autoSaveToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
